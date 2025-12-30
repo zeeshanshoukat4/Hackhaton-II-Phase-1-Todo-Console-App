@@ -1,55 +1,96 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report
+==================
+Version change: N/A → 1.0.0 (Initial creation)
+Added sections: Preamble, Sections 1-5 (all new), Final Authority
+Removed sections: None (initial creation)
+Templates requiring updates:
+  - .specify/templates/plan-template.md ✅ (no changes needed - Constitution Check section exists)
+  - .specify/templates/spec-template.md ✅ (no changes needed - already spec-driven)
+  - .specify/templates/tasks-template.md ✅ (no changes needed - already follows spec-driven approach)
+Follow-up TODOs: None
+-->
 
-## Core Principles
+# Evolution of Todo Constitution
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+## Preamble
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+This Constitution is the supreme governing document for the Evolution of Todo project.
+It applies uniformly across Phase I through Phase V and governs all agents, workflows, and outputs.
+No rule may be bypassed or altered unless this Constitution itself is formally revised.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+## 1. Spec-Driven Development (Mandatory)
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+All development MUST be spec-driven.
+No agent MAY write or modify code without approved specifications, plans, and tasks.
+The enforced execution order is:
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+1. Constitution
+2. Specifications
+3. Plan
+4. Tasks
+5. Implementation
 
-### [PRINCIPLE_6_NAME]
+Any clarification, fix, or enhancement MUST occur at the specification level, never directly in code.
 
+**Rationale**: Spec-driven development ensures consistency, traceability, and quality across all phases by establishing a single source of truth before implementation begins.
 
-[PRINCIPLE__DESCRIPTION]
+## 2. Agent Behavior Rules
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+- No manual coding by humans is allowed.
+- No feature invention beyond approved specifications.
+- No deviation from agreed specs, plans, or tasks.
+- All refinement and correction MUST happen before implementation, not during or after.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+**Rationale**: These rules ensure that agents operate within defined boundaries and maintain project integrity throughout the development lifecycle.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+## 3. Phase Governance
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+- Each phase is strictly limited to its own specification.
+- Future-phase features MUST NOT leak into earlier phases.
+- Architecture MAY evolve only through updated specifications and plans.
+- Cross-phase dependencies MUST be explicitly defined and approved.
 
-## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
+**Rationale**: Phase governance prevents scope creep and ensures each phase delivers its committed value before expanding into future capabilities.
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+## 4. Technology Constraints
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+### Backend
+- Python
+- FastAPI
+- SQLModel
+- Neon DB
+
+### Frontend (later phases)
+- Next.js
+
+### AI and Orchestration
+- OpenAI Agents SDK
+- MCP
+
+### Infrastructure (later phases)
+- Docker
+- Kubernetes
+- Kafka
+- Dapr
+
+No unapproved technologies MAY be introduced without formal constitutional amendment.
+
+**Rationale**: Constrained technology choices reduce cognitive load, ensure stack coherence, and facilitate knowledge sharing across the project.
+
+## 5. Quality Principles
+
+- Clean Architecture is mandatory.
+- Services MUST be stateless where specified.
+- Clear separation of concerns MUST be maintained.
+- The system MUST be cloud-native ready, scalable, and maintainable.
+- Quality is defined by correctness, clarity, and compliance.
+
+**Rationale**: Quality principles establish non-negotiable standards that ensure the system remains maintainable and extensible throughout its lifecycle.
+
+## Final Authority
+
+This Constitution remains stable across all phases and serves as the highest authority for all agents and outputs in the Evolution of Todo project.
+Any violation invalidates the resulting work.
+
+**Version**: 1.0.0 | **Ratified**: 2025-12-30 | **Last Amended**: 2025-12-30
