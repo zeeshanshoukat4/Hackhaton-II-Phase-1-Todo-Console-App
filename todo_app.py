@@ -33,18 +33,26 @@ next_task_id = 1  # Auto-incrementing counter for task IDs
 # T003: Implement display_welcome() function to show welcome message (FR-001)
 def display_welcome():
     """Display welcome message when application starts."""
-    print("\nWelcome to your Todo App – manage your tasks simply and efficiently.\n")
+    print("=" * 50)
+    print("       WELCOME TO TODO APP")
+    print("       Manage your tasks simply")
+    print("=" * 50)
+    print()
 
 
 # T004: Implement display_menu() function to show 6 menu options (FR-013)
 def display_menu():
     """Display main menu options to user."""
-    print("1. Add Task")
-    print("2. View Tasks")
-    print("3. Update Task")
-    print("4. Delete Task")
-    print("5. Mark Task Complete / Incomplete")
-    print("6. Exit")
+    print("\n" + "=" * 50)
+    print("             TODO APP MENU")
+    print("=" * 50)
+    print("  [1]  Add Task        - Create new task")
+    print("  [2]  View Tasks      - See all your tasks")
+    print("  [3]  Update Task     - Edit task details")
+    print("  [4]  Delete Task     - Remove a task")
+    print("  [5]  Toggle Status   - Mark Complete/Incomplete")
+    print("  [6]  Exit            - Close application")
+    print("=" * 50)
 
 
 # T005: Implement get_user_input(prompt: str) helper function
@@ -149,9 +157,15 @@ def add_task(tasks_list: list, next_id: int) -> tuple[list, int]:
     new_next_id = next_id + 1
 
     # Display success message
-    print("Task added successfully.")
+    print("\n" + "+" + "-" * 48 + "+")
+    print("|       [OK] TASK ADDED SUCCESS [OK]       |")
+    print("+" + "-" * 48 + "+")
     print()
-
+    print(f"  # Task ID: {new_task['id']}")
+    print(f"  * Title: {new_task['title']}")
+    if new_task['description']:
+        print(f"  - Desc: {new_task['description']}")
+    print()
     return tasks_list, new_next_id
 
 
@@ -169,14 +183,29 @@ def view_tasks(tasks_list: list):
     """
     # Check if task list is empty (FR-006)
     if not tasks_list:
-        print("\nNo tasks available.\n")
+        print("\n" + "+" + "-" * 48 + "+")
+        print("|       [EMPTY] NO TASKS YET [EMPTY]      |")
+        print("+" + "-" * 48 + "+")
+        print("   Add a task to get started!")
+        print()
         return
 
-    # Display all tasks with ID, title, and status (FR-005)
-    print("\nTask List:")
+    # Display all tasks with ID, title, status, and description (FR-005)
+    print("\n" + "+" + "-" * 48 + "+")
+    print("|         YOUR TASKS (" + f"{len(tasks_list)} total)".center(20) + "        |")
+    print("+" + "-" * 48 + "+")
+    print()
     for task in tasks_list:
-        status = "Complete" if task["completion_status"] else "Incomplete"
-        print(f"[{task['id']}] [{status}] {task['title']}")
+        status = "[OK] COMPLETE" if task["completion_status"] else "[ ] INCOMPLETE"
+        print(f"  +{'-' * 46}+")
+        print(f"  |  ID: {task['id']:<41}|")
+        print(f"  |  Title: {task['title']:<39}|")
+        if task["description"]:
+            desc = task["description"][:42] if len(task["description"]) > 42 else task["description"]
+            print(f"  |  Desc: {desc:<41}|")
+        print(f"  |  Status: {status:<38}|")
+        print(f"  +{'-' * 46}+")
+        print()
     print()
 
 
@@ -233,10 +262,17 @@ def update_task(tasks_list: list) -> list:
 
     # Display current task details
     status = "Complete" if task["completion_status"] else "Incomplete"
-    print(f"\nCurrent details:")
-    print(f"  Title: {task['title']}")
-    print(f"  Description: {task['description']}")
-    print(f"  Status: {status}\n")
+    print("\n" + "+" + "-" * 48 + "+")
+    print("|       CURRENT TASK DETAILS               |")
+    print("+" + "-" * 48 + "+")
+    print()
+    print(f"  +{'-' * 46}+")
+    print(f"  |  Task ID    : {task['id']:<37}|")
+    print(f"  |  Title      : {task['title']:<37}|")
+    print(f"  |  Description: {task['description'] if task['description'] else '(none)':<37}|")
+    print(f"  |  Status     : {status:<37}|")
+    print(f"  +{'-' * 46}+")
+    print()
 
     # Prompt for new title (optional - press Enter to keep current)
     new_title = get_user_input("Enter new title (or press Enter to keep current): ")
@@ -255,7 +291,9 @@ def update_task(tasks_list: list) -> list:
         task["description"] = new_description
 
     # Display success message
-    print("Task updated successfully.")
+    print("\n" + "+" + "-" * 48 + "+")
+    print("|       [UPDATED] TASK SAVED [UPDATED]     |")
+    print("+" + "-" * 48 + "+")
     print()
 
     return tasks_list
@@ -312,8 +350,17 @@ def delete_task(tasks_list: list) -> list:
 
     # Display task details for confirmation
     status = "Complete" if task["completion_status"] else "Incomplete"
-    print(f"\nTask to delete:")
-    print(f"  [{task['id']}] [{status}] {task['title']}")
+    print("\n" + "+" + "-" * 48 + "+")
+    print("|       [!!] TASK TO DELETE [!!]           |")
+    print("+" + "-" * 48 + "+")
+    print()
+    print(f"  +{'-' * 46}+")
+    print(f"  |  Task ID    : {task['id']:<37}|")
+    print(f"  |  Title      : {task['title']:<37}|")
+    print(f"  |  Description: {task['description'] if task['description'] else '(none)':<37}|")
+    print(f"  |  Status     : {status:<37}|")
+    print(f"  +{'-' * 46}+")
+    print()
 
     # Confirm deletion
     confirmation = get_user_input("Are you sure you want to delete this task? (y/n): ").lower()
@@ -321,9 +368,13 @@ def delete_task(tasks_list: list) -> list:
     if confirmation == "y":
         # Remove task from list
         tasks_list.remove(task)
-        print("Task deleted successfully.")
+        print("\n" + "+" + "-" * 48 + "+")
+        print("|       [DELETED] TASK REMOVED [DELETED]   |")
+        print("+" + "-" * 48 + "+")
     else:
-        print("Deletion cancelled.")
+        print("\n" + "+" + "-" * 48 + "+")
+        print("|       [CANCELLED] TASK IS SAFE           |")
+        print("+" + "-" * 48 + "+")
 
     print()
     return tasks_list
@@ -380,8 +431,16 @@ def toggle_task_status(tasks_list: list) -> list:
     task["completion_status"] = not task["completion_status"]
 
     # Display success message with new status
-    new_status = "Complete" if task["completion_status"] else "Incomplete"
-    print(f"Task marked as {new_status}.")
+    new_status = "[OK] COMPLETE" if task["completion_status"] else "[ ] INCOMPLETE"
+    print("\n" + "+" + "-" * 48 + "+")
+    print("|       [CHANGED] STATUS UPDATED [CHANGED] |")
+    print("+" + "-" * 48 + "+")
+    print()
+    print(f"  +{'-' * 46}+")
+    print(f"  |  Task ID    : {task['id']:<37}|")
+    print(f"  |  Title      : {task['title']:<37}|")
+    print(f"  |  New Status : {new_status:<37}|")
+    print(f"  +{'-' * 46}+")
     print()
 
     return tasks_list
